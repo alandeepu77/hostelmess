@@ -1,0 +1,317 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Select Food</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'assets/dist/css/output.css' %}"
+    >
+
+</head>
+
+
+<body class="min-h-screen bg-base-200">
+
+
+    <!-- Navbar -->
+
+    <div class="navbar bg-base-100 shadow-sm px-6">
+
+        <!-- <div class="flex-1">
+
+            <span class="text-2xl font-bold text-primary">
+                <a
+                href="{% url 'index' %}"
+                class="btn btn-ghost"
+            >
+                Hostel Mess
+                  </a>
+            </span>
+
+        </div> -->
+
+         <div class="flex-1">
+            <a href="{% url 'student_home' %}" class="text-2xl font-bold text-primary">
+                Aaharam..
+            </a>
+        </div>
+
+    </div>
+
+
+
+    <!-- Main -->
+
+    <div class="container mx-auto px-4 py-10">
+
+        <div class="max-w-3xl mx-auto">
+
+
+            <!-- Student Information -->
+
+            <div class="card bg-base-100 shadow-md mb-6">
+
+                <div class="card-body">
+
+                    <h2 class="card-title">
+                        Student Information
+                    </h2>
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+
+                        <div>
+
+                            <label class="text-sm text-base-content/60">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                value="{{ student.firstname }} {{ student.lastname }}"
+                                class="input input-bordered w-full mt-1"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="text-sm text-base-content/60">
+                                Register Number
+                            </label>
+
+                            <input
+                                type="text"
+                                value="{{ student.register_number }}"
+                                class="input input-bordered w-full mt-1"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="text-sm text-base-content/60">
+                                Date
+                            </label>
+
+                            <input
+                                type="date"
+                                value="{{ today|date:'Y-m-d' }}"
+                                class="input input-bordered w-full mt-1"
+                                readonly
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Food Selection -->
+
+            <form
+                method="POST"
+                action="{% url 'select_food' %}"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- Breakfast -->
+
+                <div class="card bg-base-100 shadow-md mb-6">
+
+                    <div class="card-body">
+
+                        <h2 class="card-title">
+                            🍳 Breakfast
+                        </h2>
+
+                        <p class="text-sm text-base-content/60">
+                            Select your breakfast
+                        </p>
+
+
+                        <select
+                            name="breakfast"
+                            class="select select-bordered w-full mt-3"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select breakfast
+                            </option>
+
+
+                            {% for item in breakfast %}
+
+                                <option value="{{ item.id }}">
+                                    {{ item.food_item }}
+                                </option>
+
+                            {% empty %}
+
+                                <option disabled>
+                                    No breakfast available
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Lunch -->
+
+                <div class="card bg-base-100 shadow-md mb-6">
+
+                    <div class="card-body">
+
+                        <h2 class="card-title">
+                            🍛 Lunch
+                        </h2>
+
+                        <p class="text-sm text-base-content/60">
+                            Select your lunch
+                        </p>
+
+
+                        <select
+                            name="lunch"
+                            class="select select-bordered w-full mt-3"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select lunch
+                            </option>
+
+
+                            {% for item in lunch %}
+
+                                <option value="{{ item.id }}">
+                                    {{ item.food_item }}
+                                </option>
+
+                            {% empty %}
+
+                                <option disabled>
+                                    No lunch available
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Dinner -->
+
+                <div class="card bg-base-100 shadow-md mb-6">
+
+                    <div class="card-body">
+
+                        <h2 class="card-title">
+                            🍽️ Dinner
+                        </h2>
+
+                        <p class="text-sm text-base-content/60">
+                            Select your dinner
+                        </p>
+
+
+                        <select
+                            name="dinner"
+                            class="select select-bordered w-full mt-3"
+                            required
+                        >
+
+                            <option
+                                value=""
+                                disabled
+                                selected
+                            >
+                                Select dinner
+                            </option>
+
+
+                            {% for item in dinner %}
+
+                                <option value="{{ item.id }}">
+                                    {{ item.food_item }}
+                                </option>
+
+                            {% empty %}
+
+                                <option disabled>
+                                    No dinner available
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Submit -->
+
+                <div class="flex justify-end">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary px-8"
+                    >
+                        Confirm Food Selection
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

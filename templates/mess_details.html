@@ -1,0 +1,436 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mess Details</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'assets/dist/css/output.css' %}"
+    >
+
+    <style>
+
+        /* Print title is hidden normally */
+        .print-title {
+            display: none;
+        }
+
+        @media print {
+
+            /* Hide navbar, filter and print button */
+            .navbar,
+            .filter-section,
+            .print-button {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 10px !important;
+            }
+
+            /* Print heading */
+            .print-title {
+                display: block;
+                text-align: center;
+                font-size: 24px;
+                font-weight: bold;
+                margin-bottom: 20px;
+            }
+
+            /* Remove card styling */
+            .card {
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            .card-body {
+                padding: 0 !important;
+            }
+
+            /* Table */
+            .print-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+
+            .print-table th,
+            .print-table td {
+                border: 1px solid #000 !important;
+                padding: 8px !important;
+                text-align: left;
+            }
+
+            .print-table th {
+                font-weight: bold;
+            }
+
+            /* Don't show empty message styling unnecessarily */
+            .overflow-x-auto {
+                overflow: visible !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="min-h-screen bg-base-200">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <div class="navbar bg-base-100 shadow-sm px-6">
+
+        <div class="flex-1">
+
+            <a
+                href="{% url 'admin_home' %}"
+                class="text-2xl font-bold"
+            >
+                Aaharam..
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <div class="container mx-auto px-4 py-8">
+
+
+        <!-- Print Heading -->
+
+        <h1 class="print-title">
+            Aaharam - Mess Details
+        </h1>
+
+
+        <!-- Page Heading -->
+
+        <h1 class="text-3xl font-bold mb-6">
+
+            Mess Details
+
+        </h1>
+
+
+        <!-- ================= FILTER SECTION ================= -->
+
+        <div class="card bg-base-100 shadow-md mb-6 filter-section">
+
+            <div class="card-body">
+
+                <h2 class="card-title mb-4">
+
+                    Filter Students
+
+                </h2>
+
+
+                <form
+                    method="GET"
+                    action="{% url 'mess_filter' %}"
+                    class="grid grid-cols-1 md:grid-cols-3 gap-4"
+                >
+
+
+                    <!-- Register Number -->
+
+                    <div>
+
+                        <label class="label">
+
+                            <span class="label-text">
+
+                                Register Number
+
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            name="register_number"
+                            value="{{ register_number }}"
+                            placeholder="Enter register number"
+                            class="input input-bordered w-full"
+                        >
+
+                    </div>
+
+
+                    <!-- Full Name -->
+
+                    <div>
+
+                        <label class="label">
+
+                            <span class="label-text">
+
+                                Full Name
+
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            value="{{ full_name }}"
+                            placeholder="Enter student name"
+                            class="input input-bordered w-full"
+                        >
+
+                    </div>
+
+
+                    <!-- Search / Clear -->
+
+                    <div class="flex items-end gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            Search
+
+                        </button>
+
+
+                        <a
+                            href="{% url 'mess_details' %}"
+                            class="btn btn-outline"
+                        >
+
+                            Clear
+
+                        </a>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= PRINT BUTTON ================= -->
+
+        <div class="flex justify-end mb-4 print-button">
+
+            <button
+                type="button"
+                onclick="window.print()"
+                class="btn btn-primary"
+            >
+
+                🖨️ Print
+
+            </button>
+
+        </div>
+
+
+        <!-- ================= TABLE ================= -->
+
+        <div class="card bg-base-100 shadow-md">
+
+            <div class="card-body">
+
+                <div class="overflow-x-auto">
+
+
+                    <table class="table print-table">
+
+
+                        <!-- TABLE HEADER -->
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Register No.
+                                </th>
+
+                                <th>
+                                    Student Name
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Breakfast
+                                </th>
+
+                                <th>
+                                    Lunch
+                                </th>
+
+                                <th>
+                                    Dinner
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- TABLE BODY -->
+
+                        <tbody>
+
+
+                            {% for selection in selections %}
+
+                            <tr>
+
+
+                                <!-- Register Number -->
+
+                                <td>
+
+                                    {{ selection.student.register_number }}
+
+                                </td>
+
+
+                                <!-- Student Name -->
+
+                                <td>
+
+                                    {{ selection.student.firstname }}
+                                    {{ selection.student.lastname }}
+
+                                </td>
+
+
+                                <!-- Date -->
+
+                                <td>
+
+                                    {{ selection.date }}
+
+                                </td>
+
+
+                                <!-- Breakfast -->
+
+                                <td>
+
+                                    {% if selection.breakfast %}
+
+                                        {{ selection.breakfast.food_item }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Lunch -->
+
+                                <td>
+
+                                    {% if selection.lunch %}
+
+                                        {{ selection.lunch.food_item }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Dinner -->
+
+                                <td>
+
+                                    {% if selection.dinner %}
+
+                                        {{ selection.dinner.food_item }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                            </tr>
+
+
+                            {% empty %}
+
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="text-center py-8"
+                                >
+
+                                    No mess records found.
+
+                                </td>
+
+                            </tr>
+
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

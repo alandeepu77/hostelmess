@@ -1,0 +1,355 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Mess Details</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'assets/dist/css/output.css' %}"
+    >
+
+    <style>
+
+        @media print {
+
+            .navbar,
+            .print-button,
+            .back-button {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .card {
+                box-shadow: none !important;
+                border: none !important;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th,
+            td {
+                border: 1px solid black !important;
+                padding: 8px !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="min-h-screen bg-base-200">
+
+
+    <!-- Navbar -->
+
+    <div class="navbar bg-base-100 shadow-sm px-6">
+
+        <div class="flex-1">
+
+            <a
+                href="{% url 'student_home' %}"
+                class="text-2xl font-bold"
+            >
+                Aaharam..
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main -->
+
+    <div class="container mx-auto px-4 py-8">
+
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h1 class="text-3xl font-bold">
+    {{ student.firstname }} {{ student.lastname }}'s Mess Details
+</h1>
+
+
+            <div class="print-button">
+
+                <button
+                    onclick="window.print()"
+                    class="btn btn-primary"
+                >
+                    🖨️ Print
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Student Information -->
+
+        <div class="card bg-base-100 shadow-md mb-6">
+
+            <div class="card-body">
+
+                <h2 class="card-title mb-4">
+                    Student Information
+                </h2>
+
+
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4"
+                >
+
+
+                    <!-- Full Name -->
+
+                    <div>
+
+                        <p class="font-semibold">
+                            Full Name
+                        </p>
+
+                        <p>
+                            {{ student.firstname }}
+                            {{ student.lastname }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Register Number -->
+
+                    <div>
+
+                        <p class="font-semibold">
+                            Register Number
+                        </p>
+
+                        <p>
+                            {{ student.register_number }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div>
+
+                        <p class="font-semibold">
+                            Email
+                        </p>
+
+                        <p>
+                            {{ student.email }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- Phone -->
+
+                    <div>
+
+                        <p class="font-semibold">
+                            Phone Number
+                        </p>
+
+                        <p>
+                            {{ student.phone_number }}
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Food Details -->
+
+        <div class="card bg-base-100 shadow-md">
+
+            <div class="card-body">
+
+                <h2 class="card-title mb-4">
+                    My Food Details
+                </h2>
+
+
+                <div class="overflow-x-auto">
+
+                    <table class="table">
+
+
+                        <!-- Header -->
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Breakfast
+                                </th>
+
+                                <th>
+                                    Lunch
+                                </th>
+
+                                <th>
+                                    Dinner
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- Body -->
+
+                        <tbody>
+
+
+                            {% for selection in selections %}
+
+                            <tr>
+
+
+                                <!-- Date -->
+
+                                <td>
+
+                                    {{ selection.date }}
+
+                                </td>
+
+
+                                <!-- Breakfast -->
+
+                                <td>
+
+                                    {% if selection.breakfast %}
+
+                                        {{ selection.breakfast.food_item }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Lunch -->
+
+                                <td>
+
+                                    {% if selection.lunch %}
+
+                                        {{ selection.lunch.food_item }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Dinner -->
+
+                                <td>
+
+                                    {% if selection.dinner %}
+
+                                        {{ selection.dinner.food_item }}
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                </td>
+
+
+                            </tr>
+
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td
+                                    colspan="4"
+                                    class="text-center py-8"
+                                >
+
+                                    No food records found.
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Back Button -->
+
+        <div class="mt-6 back-button">
+
+            <a
+                href="{% url 'student_home' %}"
+                class="btn btn-outline"
+            >
+                ← Back to Home
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,361 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Food Menu</title>
+
+    <link rel="stylesheet" href="{% static 'assets/dist/css/output.css' %}">
+</head>
+
+<body class="min-h-screen bg-base-200">
+
+    <!-- Navbar -->
+    <div class="navbar bg-base-100 shadow-sm px-6">
+
+        <div class="flex-1">
+            <a href="{% url 'admin_home' %}" class="text-2xl font-bold text-primary">
+                Aaharam..
+            </a>
+        </div>
+
+       
+
+    </div>
+
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-10">
+
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Heading -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold">
+                    Add Food Menu
+                </h1>
+
+                <p class="text-base-content/60 mt-2">
+                    Create the daily breakfast, lunch and dinner menu.
+                </p>
+            </div>
+
+
+            <!-- Form -->
+            <form method="POST" action="{% url 'add_menu' %}">
+
+                {% csrf_token %}
+
+
+                <!-- Date Card -->
+                <div class="card bg-base-100 shadow-md mb-6">
+
+                    <div class="card-body">
+
+                        <h2 class="card-title">
+                            Menu Date
+                        </h2>
+
+                        <input
+                            type="date"
+                            name="menu_date"
+                            id="menu_date"
+                            class="input input-bordered w-full max-w-sm"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= BREAKFAST ================= -->
+
+                <div class="card bg-base-100 shadow-md mb-6">
+
+                    <div class="card-body">
+
+                        <div class="flex justify-between items-center">
+
+                            <div>
+                                <h2 class="card-title">
+                                    🍳 Breakfast
+                                </h2>
+
+                                <p class="text-sm text-base-content/60">
+                                    Add breakfast items
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="addItem('breakfast')"
+                                class="btn btn-primary btn-sm"
+                            >
+                                + Add Item
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="breakfast-items"
+                            class="space-y-3 mt-4"
+                        >
+
+                            <div class="flex gap-3">
+
+                                <input
+                                    type="text"
+                                    name="breakfast[]"
+                                    placeholder="Example: Idli"
+                                    class="input input-bordered flex-1"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="removeItem(this)"
+                                    class="btn btn-error btn-outline"
+                                >
+                                    Remove
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= LUNCH ================= -->
+
+                <div class="card bg-base-100 shadow-md mb-6">
+
+                    <div class="card-body">
+
+                        <div class="flex justify-between items-center">
+
+                            <div>
+                                <h2 class="card-title">
+                                    🍛 Lunch
+                                </h2>
+
+                                <p class="text-sm text-base-content/60">
+                                    Add lunch items
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="addItem('lunch')"
+                                class="btn btn-primary btn-sm"
+                            >
+                                + Add Item
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="lunch-items"
+                            class="space-y-3 mt-4"
+                        >
+
+                            <div class="flex gap-3">
+
+                                <input
+                                    type="text"
+                                    name="lunch[]"
+                                    placeholder="Example: Rice"
+                                    class="input input-bordered flex-1"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="removeItem(this)"
+                                    class="btn btn-error btn-outline"
+                                >
+                                    Remove
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= DINNER ================= -->
+
+                <div class="card bg-base-100 shadow-md mb-8">
+
+                    <div class="card-body">
+
+                        <div class="flex justify-between items-center">
+
+                            <div>
+                                <h2 class="card-title">
+                                    🍽️ Dinner
+                                </h2>
+
+                                <p class="text-sm text-base-content/60">
+                                    Add dinner items
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="addItem('dinner')"
+                                class="btn btn-primary btn-sm"
+                            >
+                                + Add Item
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="dinner-items"
+                            class="space-y-3 mt-4"
+                        >
+
+                            <div class="flex gap-3">
+
+                                <input
+                                    type="text"
+                                    name="dinner[]"
+                                    placeholder="Example: Chapati"
+                                    class="input input-bordered flex-1"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="removeItem(this)"
+                                    class="btn btn-error btn-outline"
+                                >
+                                    Remove
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Submit -->
+                <div class="flex justify-end gap-3">
+
+                    <a
+                        href="{% url 'index' %}"
+                        class="btn btn-ghost"
+                    >
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary px-8"
+                    >
+                        Save Menu
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Automatically set today's date
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dateInput = document.getElementById("menu_date");
+
+            const today = new Date();
+
+            const year = today.getFullYear();
+
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+
+            const day = String(today.getDate()).padStart(2, "0");
+
+            dateInput.value = `${year}-${month}-${day}`;
+
+        });
+
+
+        // Add new food item
+        function addItem(meal) {
+
+            const container = document.getElementById(
+                meal + "-items"
+            );
+
+            const div = document.createElement("div");
+
+            div.className = "flex gap-3";
+
+            div.innerHTML = `
+                <input
+                    type="text"
+                    name="${meal}[]"
+                    placeholder="Enter food item"
+                    class="input input-bordered flex-1"
+                    required
+                >
+
+                <button
+                    type="button"
+                    onclick="removeItem(this)"
+                    class="btn btn-error btn-outline"
+                >
+                    Remove
+                </button>
+            `;
+
+            container.appendChild(div);
+        }
+
+
+        // Remove food item
+        function removeItem(button) {
+
+            const container = button.parentElement.parentElement;
+
+            // Keep at least one input
+            if (container.children.length > 1) {
+
+                button.parentElement.remove();
+
+            } else {
+
+                button.parentElement.querySelector("input").value = "";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

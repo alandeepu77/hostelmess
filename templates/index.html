@@ -1,0 +1,240 @@
+{% load static %}
+<!doctype html>
+
+<html lang="en" data-theme="light" data-assets-path="{% static 'assets' %}" data-layout-path="free-landing-page/" dir="ltr" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Aaharam</title>
+
+    <meta name="description" content=" FlyonUIPro is the best FlyonUI dashboard for responsive web apps. Streamline your app development process with ease." />
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/img/favicon/favicon.ico' %}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&ampdisplay=swap" rel="stylesheet" />
+
+    <!-- Core CSS -->
+    <!-- endbuild -->
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="{% static 'assets/dist/libs/flatpickr/dist/flatpickr.css' %}" />
+
+    <!-- build:css -->
+    <link rel="stylesheet" href="{% static 'assets/dist/css/output.css' %}" />
+
+    <!-- Page CSS -->
+
+    <!-- Theme JS -->
+    <script type="text/javascript">
+      (function () {
+        try {
+          const root = document.documentElement;
+          const layoutPath = root.getAttribute('data-layout-path')?.replace('/', '') || 'dashboard-default';
+          const localStorageKey = `${layoutPath}-theme`;
+
+          // Theme configuration loaded from page-config.json at build time
+          window.THEME_CONFIG = { 'free-landing-page': { default: 'light', light: 'light', dark: 'dark', system: { light: 'light', dark: 'dark' } } };
+
+          // Get current system theme preference
+          const getSystemPreference = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+          // Resolve theme based on user selection and layout configuration
+          const resolveTheme = (selectedTheme, layoutPath) => {
+            const layoutConfig = window.THEME_CONFIG[layoutPath];
+            if (!layoutConfig) return selectedTheme === 'system' ? (getSystemPreference() ? 'dark' : 'light') : selectedTheme;
+
+            if (selectedTheme === 'system') {
+              const systemConfig = layoutConfig.system;
+              const prefersDark = getSystemPreference();
+              return prefersDark ? systemConfig.dark : systemConfig.light;
+            }
+
+            return layoutConfig[selectedTheme] || selectedTheme || layoutConfig.default || 'light';
+          };
+
+          const savedTheme = localStorage.getItem(localStorageKey) || 'system';
+          const resolvedTheme = resolveTheme(savedTheme, layoutPath);
+
+          root.setAttribute('data-theme', resolvedTheme);
+        } catch (e) {
+          console.warn('Early theme script error:', e);
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <!-- Layout wrapper -->
+    <!-- Content -->
+    <div class="bg-base-100">
+      <!-- Navbar -->
+      <header class="border-base-content/20 bg-base-100 py-0.25 fixed top-0 z-10 w-full border-b">
+        <nav class="navbar mx-auto max-w-[1280px] rounded-b-xl px-4 sm:px-6 lg:px-8">
+          <div class="w-full lg:flex lg:items-center lg:gap-2">
+            <div class="navbar-start items-center justify-between max-lg:w-full">
+              <a class="text-base-content flex items-center gap-3 text-xl font-semibold" href="#">
+                <span class="text-primary">
+                  <svg width="32" height="32" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_18078_104881)">
+                      <mask id="mask0_18078_104881" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="34">
+                        <path d="M25.5 0H8.5C3.80558 0 0 3.80558 0 8.5V25.5C0 30.1944 3.80558 34 8.5 34H25.5C30.1944 34 34 30.1944 34 25.5V8.5C34 3.80558 30.1944 0 25.5 0Z" fill="white" />
+                      </mask>
+                      <g mask="url(#mask0_18078_104881)">
+                        <path d="M25.5 0H8.5C3.80558 0 0 3.80558 0 8.5V25.5C0 30.1944 3.80558 34 8.5 34H25.5C30.1944 34 34 30.1944 34 25.5V8.5C34 3.80558 30.1944 0 25.5 0Z" fill="url(#paint0_linear_18078_104881)" />
+                        <path
+                          d="M16.1238 20.1522C16.511 19.662 17.2479 19.6428 17.66 20.1122L20.5526 23.41C21.1194 24.0563 20.6611 25.0689 19.8016 25.0692H14.3055C13.47 25.0692 13.0026 24.1059 13.5203 23.4501L16.1238 20.1522ZM16.1326 8.45497C16.5308 7.95801 17.286 7.95453 17.6883 8.44813L27.5164 20.5077C28.0488 21.161 27.5838 22.1395 26.741 22.1395H24.4442C24.1428 22.1395 23.8577 22.0034 23.6678 21.7694L17.7029 14.4188C17.2962 13.9175 16.5285 13.927 16.1346 14.4384L10.7303 21.454C10.5411 21.6996 10.2484 21.8435 9.9383 21.8436H7.4881C6.64925 21.8436 6.18332 20.8733 6.70783 20.2186L16.1326 8.45497Z"
+                          fill="url(#paint1_linear_18078_104881)" />
+                      </g>
+                      <path d="M25.5002 0.707886H8.50017C4.19695 0.707886 0.708496 4.19634 0.708496 8.49956V25.4996C0.708496 29.8028 4.19695 33.2912 8.50017 33.2912H25.5002C29.8034 33.2912 33.2918 29.8028 33.2918 25.4996V8.49956C33.2918 4.19634 29.8034 0.707886 25.5002 0.707886Z" stroke="url(#paint2_linear_18078_104881)" stroke-width="2" />
+                    </g>
+                    <defs>
+                      <linearGradient id="paint0_linear_18078_104881" x1="30.2812" y1="2.65625" x2="4.25" y2="32.4063" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="currentColor" />
+                        <stop offset="1" stop-color="currentColor" />
+                      </linearGradient>
+                      <linearGradient id="paint1_linear_18078_104881" x1="17.1147" y1="8.08008" x2="17.1147" y2="25.0692" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="white" />
+                        <stop offset="1" stop-color="white" stop-opacity="0.6" />
+                      </linearGradient>
+                      <linearGradient id="paint2_linear_18078_104881" x1="17.0002" y1="-0.000447931" x2="17.0002" y2="33.9996" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="white" stop-opacity="0.28" />
+                        <stop offset="1" stop-color="white" stop-opacity="0.04" />
+                      </linearGradient>
+                      <clipPath id="clip0_18078_104881">
+                        <rect width="34" height="34" fill="white" />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                </span>
+                Aaharam..
+              </a>
+              <div class="flex items-center gap-5 lg:hidden">
+                <a href="#contact-us" class="btn btn-primary btn-sm">Book A Table</a>
+                <button type="button" class="collapse-toggle btn btn-outline btn-secondary btn-square" data-collapse="#navbar-block-4" aria-controls="navbar-block-4" aria-label="Toggle navigation">
+                  <span class="icon-[tabler--menu-2] collapse-open:hidden size-5.5"></span>
+                  <span class="icon-[tabler--x] collapse-open:block size-5.5 hidden"></span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="navbar-end max-lg:hidden">
+              <a href="{% url 'login' %}" class="btn btn-primary">Student</a>&nbsp;&nbsp;
+              <a href="{% url 'admin_login' %}" class="btn btn-primary">Admin</a>
+            </div>
+           
+          </div>
+        </nav>
+      </header>
+      <main>
+        <!-- Hero section -->
+        <section id="home">
+          <div class="gap-18 md:pt-45 lg:gap-35 lg:pt-47.5 flex h-full flex-col justify-between bg-cover bg-center bg-no-repeat py-8 pt-40 sm:py-16 md:gap-24 lg:py-24" style="background-image: url('{% static 'assets/img/free-layer-blur.png' %}');">
+            <div class="mx-auto flex max-w-[1280px] flex-col items-center gap-6 justify-self-center px-4 text-center sm:px-6 lg:px-8">
+              
+              <h1 class="text-base-content z-1 relative text-5xl font-bold leading-[1.15] max-md:text-2xl md:max-w-3xl">
+                <span>
+                  Savor Every Bite. Savor
+                  <br />
+                  Every Moment.
+                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="348" height="10" viewBox="0 0 348 10" fill="none" class="-z-1 left-25 absolute -bottom-1.5 max-lg:left-4 max-md:hidden">
+                  <path d="M1.85645 8.23715C62.4821 3.49284 119.04 1.88864 180.031 1.88864C225.103 1.88864 275.146 1.32978 319.673 4.85546C328.6 5.24983 336.734 6.33887 346.695 7.60269" stroke="url(#paint0_linear_17052_181397)" stroke-width="2" stroke-linecap="round" />
+                  <defs>
+                    <linearGradient id="paint0_linear_17052_181397" x1="29.7873" y1="1.85626" x2="45.2975" y2="69.7387" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="var(--color-primary)" />
+                      <stop offset="1" stop-color="var(--color-primary-content)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </h1>
+              <p class="text-base-content/80 max-w-3xl">Welcome to a dining experience where flavor, freshness, and hospitality come together. Whether it's your first visit or your hundredth, every plate is made to impress.</p>
+              <!-- <a href="{% url 'login' %}" class="btn btn-primary btn-gradient btn-lg">
+                Tomorrow's Menu
+                <span class="icon-[tabler--arrow-right] size-5 rtl:rotate-180"></span>
+              </a> -->
+            </div>
+            <img src="{% static 'assets/img/dishes-hero.png' %}" alt="Dishes" class="min-h-67 w-full object-cover" />
+          </div>
+        </section>
+        <!-- About us -->
+       
+        <!-- Blog Component -->
+        
+      <footer>
+        <div class="mx-auto max-w-[1280px] px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+          <div class="flex items-center justify-between gap-3 max-md:flex-col">
+            <a href="index.html" class="text-base-content flex items-center gap-3 text-xl font-semibold">
+              <span class="text-primary">
+                <svg width="32" height="32" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_18078_104881)">
+                    <mask id="mask0_18078_104881" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="34" height="34">
+                      <path d="M25.5 0H8.5C3.80558 0 0 3.80558 0 8.5V25.5C0 30.1944 3.80558 34 8.5 34H25.5C30.1944 34 34 30.1944 34 25.5V8.5C34 3.80558 30.1944 0 25.5 0Z" fill="white" />
+                    </mask>
+                    <g mask="url(#mask0_18078_104881)">
+                      <path d="M25.5 0H8.5C3.80558 0 0 3.80558 0 8.5V25.5C0 30.1944 3.80558 34 8.5 34H25.5C30.1944 34 34 30.1944 34 25.5V8.5C34 3.80558 30.1944 0 25.5 0Z" fill="url(#paint0_linear_18078_104881)" />
+                      <path
+                        d="M16.1238 20.1522C16.511 19.662 17.2479 19.6428 17.66 20.1122L20.5526 23.41C21.1194 24.0563 20.6611 25.0689 19.8016 25.0692H14.3055C13.47 25.0692 13.0026 24.1059 13.5203 23.4501L16.1238 20.1522ZM16.1326 8.45497C16.5308 7.95801 17.286 7.95453 17.6883 8.44813L27.5164 20.5077C28.0488 21.161 27.5838 22.1395 26.741 22.1395H24.4442C24.1428 22.1395 23.8577 22.0034 23.6678 21.7694L17.7029 14.4188C17.2962 13.9175 16.5285 13.927 16.1346 14.4384L10.7303 21.454C10.5411 21.6996 10.2484 21.8435 9.9383 21.8436H7.4881C6.64925 21.8436 6.18332 20.8733 6.70783 20.2186L16.1326 8.45497Z"
+                        fill="url(#paint1_linear_18078_104881)" />
+                    </g>
+                    <path d="M25.5002 0.707886H8.50017C4.19695 0.707886 0.708496 4.19634 0.708496 8.49956V25.4996C0.708496 29.8028 4.19695 33.2912 8.50017 33.2912H25.5002C29.8034 33.2912 33.2918 29.8028 33.2918 25.4996V8.49956C33.2918 4.19634 29.8034 0.707886 25.5002 0.707886Z" stroke="url(#paint2_linear_18078_104881)" stroke-width="2" />
+                  </g>
+                  <defs>
+                    <linearGradient id="paint0_linear_18078_104881" x1="30.2812" y1="2.65625" x2="4.25" y2="32.4063" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="currentColor" />
+                      <stop offset="1" stop-color="currentColor" />
+                    </linearGradient>
+                    <linearGradient id="paint1_linear_18078_104881" x1="17.1147" y1="8.08008" x2="17.1147" y2="25.0692" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="white" />
+                      <stop offset="1" stop-color="white" stop-opacity="0.6" />
+                    </linearGradient>
+                    <linearGradient id="paint2_linear_18078_104881" x1="17.0002" y1="-0.000447931" x2="17.0002" y2="33.9996" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="white" stop-opacity="0.28" />
+                      <stop offset="1" stop-color="white" stop-opacity="0.04" />
+                    </linearGradient>
+                    <clipPath id="clip0_18078_104881">
+                      <rect width="34" height="34" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </span>
+
+              <span>Aaharam..</span>
+            </a>
+            
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8">
+          <div class="text-base-content text-center text-base">
+            &copy;2026 @ All Rights Received
+          
+        </div>
+      </footer>
+    </div>
+    <!-- / Content -->
+
+    <!-- Vendors JS -->
+    <script src="{% static 'assets/dist/libs/tailwindcss-intersect/dist/observer.min.js' %}"></script>
+    <script src="{% static 'assets/dist/libs/flatpickr/dist/flatpickr.js' %}"></script>
+
+    <!-- FlyonUI JS -->
+    <script src="{% static 'assets/dist/libs/flyonui/flyonui.js' %}"></script>
+
+    <!-- Theme Utils JS -->
+    <script src="{% static 'assets/dist/js/theme-utils.js' %}"></script>
+
+    <!-- Main JS -->
+    <script src="{% static 'assets/dist/js/main.js' %}"></script>
+
+    <!-- Page JS -->
+    <script src="{% static 'assets/dist/js/landing-page-free.js' %}"></script>
+
+    <button id="scrollToTopBtn" class="btn btn-circle btn-soft btn-secondary/20 bottom-15 end-15 motion-preset-slide-right motion-duration-800 motion-delay-100 fixed absolute z-[3] hidden" aria-label="Circle Soft Icon Button"><span class="icon-[tabler--chevron-up] size-5 shrink-0"></span></button>
+  </body>
+</html>

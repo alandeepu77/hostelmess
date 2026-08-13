@@ -1,0 +1,125 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="light" data-assets-path="{% static 'assets' %}" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Register | Aaharam</title>
+
+  <link rel="icon" type="image/x-icon" href="{% static 'assets/img/favicon/favicon.ico' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'assets/dist/css/output.css' %}" />
+</head>
+
+<body class="bg-base-200 min-h-screen">
+  <main class="min-h-screen flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+      <div class="text-center mb-8">
+        <a href="/" class="inline-flex items-center gap-3 text-2xl font-bold text-base-content">
+          <span class="text-primary">
+            <svg width="42" height="42" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="34" height="34" rx="8.5" fill="currentColor"/>
+              <path d="M16.12 20.15C16.51 19.66 17.25 19.64 17.66 20.11L20.55 23.41C21.12 24.06 20.66 25.07 19.8 25.07H14.31C13.47 25.07 13 24.11 13.52 23.45L16.12 20.15ZM16.13 8.45C16.53 7.96 17.29 7.95 17.69 8.45L27.52 20.51C28.05 21.16 27.58 22.14 26.74 22.14H24.44C24.14 22 23.86 22 23.67 21.77L17.7 14.42C17.3 13.92 16.53 13.93 16.13 14.44L10.73 21.45C10.54 21.7 10.25 21.84 9.94 21.84H7.49C6.65 21.84 6.18 20.87 6.71 20.22L16.13 8.45Z" fill="white"/>
+            </svg>
+          </span>
+          Aaharam..
+        </a>
+        <p class="text-base-content/70 mt-2">Create your hostel mess account</p>
+      </div>
+
+      <div class="bg-base-100 rounded-2xl shadow-xl border border-base-content/10 p-6 sm:p-8">
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold text-base-content">Create account</h1>
+          <p class="text-base-content/60 mt-1">Join Aaharam and manage your mess experience.</p>
+        </div>
+
+        <form method="post" action="">
+          {% csrf_token %}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+    <label for="register_number" class="label-text mb-2 block font-medium">
+        Register number
+    </label>
+
+    <input
+        id="register_number"
+        name="register_number"
+        type="text"
+        autocomplete="off"
+        placeholder="Register number"
+        required
+        class="input w-full"
+    />
+</div>
+            <div>
+              <label for="first_name" class="label-text mb-2 block font-medium">First name</label>
+              <input id="firstname" name="firstname" type="text" autocomplete="given-name"
+                     placeholder="First name" required class="input w-full" />
+            </div>
+
+            <div>
+              <label for="last_name" class="label-text mb-2 block font-medium">Last name</label>
+              <input id="lastname" name="lastname" type="text" autocomplete="family-name"
+                     placeholder="Last name" required class="input w-full" />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="email" class="label-text mb-2 block font-medium">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email"
+                   placeholder="you@example.com" required class="input w-full" />
+          </div>
+
+          <div class="mb-4">
+            <label for="phone" class="label-text mb-2 block font-medium">Phone number</label>
+            <input id="phone_number" name="phone_number" type="tel" autocomplete="tel"
+                   placeholder="+91 98765 43210" required class="input w-full" />
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="label-text mb-2 block font-medium">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password"
+                   placeholder="Create a password" required class="input w-full" />
+          </div>
+
+          <div class="mb-5">
+            <label for="confirm_password" class="label-text mb-2 block font-medium">Confirm password</label>
+            <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password"
+                   placeholder="Confirm your password" required class="input w-full" />
+          </div>
+
+          <label class="flex items-start gap-2 mb-6 cursor-pointer">
+            <input type="checkbox" name="terms" required class="checkbox checkbox-primary mt-0.5" />
+            <span class="text-sm text-base-content/70">
+              I agree to the
+              <a href="#" class="text-primary font-medium hover:underline">Terms & Conditions</a>
+              and privacy policy.
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-gradient w-full">
+            Create Account
+          </button>
+        </form>
+
+        <div class="divider my-6">OR</div>
+
+        <p class="text-center text-sm text-base-content/70">
+          Already have an account?
+          <a href="{% url 'login' %}" class="text-primary font-semibold hover:underline">Sign in</a>
+        </p>
+      </div>
+
+      <p class="text-center text-sm text-base-content/50 mt-6">
+        &copy; 2026 Aaharam.. All Rights Reserved
+      </p>
+    </div>
+  </main>
+
+  <script src="{% static 'assets/dist/libs/flyonui/flyonui.js' %}"></script>
+</body>
+</html>
